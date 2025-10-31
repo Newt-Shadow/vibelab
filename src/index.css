@@ -1,13 +1,522 @@
+/* Base styles */
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f3f4f6; /* gray-100 */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+.code-block {
+  font-family: 'Roboto Mono', monospace;
+  background-color: #1e293b; /* slate-800 */
+  color: #e2e8f0; /* slate-200 */
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.9em;
+  white-space: pre;
+  min-height: 100px;
+}
+
+.code-block .token-key {
+  color: #93c5fd; /* blue-300 */
+}
+.code-block .token-value {
+  color: #a7f3d0; /* green-200 */
+}
+.code-block .token-selector {
+  color: #fde047; /* yellow-300 */
+}
+.code-block .token-comment {
+  color: #9ca3af; /* gray-400 */
+}
+.code-block .token-function {
+  color: #f0abfc; /* fuchsia-300 */
+}
+.code-block .token-string {
+  color: #fdba74; /* orange-300 */
+}
+
+/* Styles for the sidebar nav */
+#main-nav {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  font-family: 'Poppins', sans-serif;
+}
+
+#main-nav .nav-category {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1d4ed8; /* blue-700 */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem 0.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+#main-nav .nav-category:first-child {
+  border-top: none;
+}
+
+#main-nav .nav-link {
+  display: block;
+  padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+  font-weight: 500;
+  color: #374151; /* gray-700 */
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+#main-nav .nav-link:hover {
+  background-color: #f3f4f6; /* gray-100 */
+  color: #1f2937; /* gray-800 */
+}
+#main-nav .nav-link.active {
+  background-color: #e0e7ff; /* indigo-100 */
+  color: #3730a3; /* indigo-800 */
+  border-left-color: #4f46e5; /* indigo-600 */
+}
+
+/* Main content area adjustment */
+#main-content {
+  margin-left: 280px;
+}
+
+/* Header */
+#main-header {
+  background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+}
+
+/* --- Demo Element Styles --- */
+
+/* Typography Demo */
+#typography-parent-preview {
+  background: #f9fafb; /* gray-50 */
+  border: 1px dashed #d1d5db; /* gray-300 */
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 20px; /* Set parent font-size for em/rem demos */
+}
+#typography-target {
+  /* Styles will be applied by JS */
+  transition: all 0.2s ease-out;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  padding: 1rem;
+  background: white;
+}
+.font-roboto {
+  font-family: 'Roboto', sans-serif;
+}
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+.font-roboto-mono {
+  font-family: 'Roboto Mono', monospace;
+}
+.font-serif {
+  font-family: serif;
+}
+.font-sans-serif {
+  font-family: sans-serif;
+}
+
+/* Box Model Demo */
+.box-model-preview {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 8px;
+}
+#box-model-margin {
+  background-color: #fde68a;
+  border-radius: 8px;
+  transition: all 0.2s ease-out;
+}
+#box-model-border {
+  background-color: #bfdbfe;
+  transition: all 0.2s ease-out;
+  border-color: #60a5fa;
+}
+#box-model-padding {
+  background-color: #a7f3d0;
+  transition: all 0.2s ease-out;
+  border-radius: 4px;
+}
+#box-model-content {
+  background-color: #ffffff;
+  padding: 20px;
+  text-align: center;
+  font-weight: 500;
+  transition: all 0.2s ease-out;
+  border-radius: 4px;
+}
+
+/* Display Demo */
+.display-demo-box {
+  padding: 10px 15px;
+  margin: 5px;
+  background-color: #818cf8;
+  color: white;
+  border-radius: 4px;
+}
+
+/* Position Demo */
+#position-parent {
+  position: relative;
+  height: 250px;
+  background-color: #e5e7eb;
+  border-radius: 8px;
+  border: 2px dashed #9ca3af;
+}
+.position-box {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease-out;
+}
+#position-child-1 {
+  background-color: #3b82f6;
+  color: white;
+  z-index: 10;
+}
+#position-child-2 {
+  background-color: #ef4444;
+  color: white;
+  position: relative;
+  top: 40px;
+  left: 40px;
+  z-index: 5;
+}
+
+/* Float Demo */
+#float-parent {
+  border: 2px dashed #9ca3af;
+  border-radius: 8px;
+  padding: 10px;
+  background: #e5e7eb;
+}
+#float-box {
+  width: 120px;
+  height: 120px;
+  background-color: #14b8a6; /* teal-500 */
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.clear-both {
+  clear: both;
+}
+
+/* Pseudo-class Demo */
+/* These are now in PseudoClassesPlayground.jsx, but we keep base styles */
+#pseudo-class-preview-wrapper a {
+  color: #3b82f6;
+  text-decoration: underline;
+  font-weight: 600;
+}
+#pseudo-class-preview-wrapper input {
+  border: 2px solid #ccc;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+#pseudo-class-preview-wrapper button {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* Pseudo-element Demo */
+#pseudo-element-box {
+  position: relative;
+  background-color: #fde047; /* yellow-300 */
+  color: #1e293b;
+  padding: 20px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* Flexbox Demo */
+#flex-container {
+  display: flex;
+  height: 250px;
+  padding: 10px;
+  background-color: #e5e7eb;
+  border-radius: 8px;
+  transition: all 0.3s ease-out;
+}
+.flex-item {
+  min-width: 60px;
+  min-height: 60px;
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 4px;
+  border: 2px solid #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin: 5px;
+}
+
+/* Grid Demo */
+#grid-container {
+  display: grid;
+  height: 300px;
+  padding: 10px;
+  background-color: #e5e7eb;
+  border-radius: 8px;
+  transition: all 0.3s ease-out;
+}
+.grid-item {
+  background-color: #10b981;
+  color: white;
+  border-radius: 4px;
+  border: 2px solid #047857;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  padding: 10px;
+}
+
+/* Transform Demo */
+#transform-box {
+  width: 120px;
+  height: 120px;
+  background-color: #f97316;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin: 50px;
+  transition: transform 0.3s ease-out;
+}
+
+/* Transition Demo */
+#transition-box {
+  width: 120px;
+  height: 120px;
+  background-color: #8b5cf6;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+#transition-box:hover {
+  background-color: #ec4899;
+  transform: scale(1.2) rotate(15deg);
+}
+
+/* Animation Demo */
+#animation-box {
+  width: 100px;
+  height: 100px;
+  background-color: #0ea5e9;
+  border-radius: 50%;
+}
+.run-animation {
+  animation-name: bounce;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-30px);
+  }
+  60% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Responsive Demo */
+#responsive-resizable-pane {
+  resize: horizontal;
+  overflow: auto;
+  border: 2px dashed #9ca3af;
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 300px;
+  width: 100%;
+  max-width: 100%;
+  background-color: #f9fafb;
+}
+#responsive-target {
+  width: 100%;
+  height: 100px;
+  background-color: #d1d5db;
+  color: #1f2937;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+/* This is the class applied by JS in the React component */
+#responsive-target.is-small {
+  background-color: #ef4444;
+  color: white;
+}
+
+/* JS Demo */
+#js-console {
+  background: #1e293b;
+  color: white;
+  font-family: 'Roboto Mono', monospace;
+  height: 150px;
+  overflow-y: scroll;
+  border-radius: 8px;
+  padding: 10px;
+}
+#js-console .log-error {
+  color: #f87171; /* red-400 */
+}
+#js-dom-target {
+  background: #e0e7ff;
+  border: 2px dashed #6366f1;
+  border-radius: 8px;
+  padding: 20px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+#js-event-target {
+  background-color: #14b8a6; /* teal-500 */
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+#js-event-log {
+  height: 150px;
+}
+
+/* HTML Playground Preview Styles */
+#html-preview h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0.67em 0;
+}
+#html-preview h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 0.83em 0;
+}
+#html-preview h3 {
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 1em 0;
+}
+#html-preview h4 {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 1.33em 0;
+}
+#html-preview h5 {
+  font-size: 0.83em;
+  font-weight: bold;
+  margin: 1.67em 0;
+}
+#html-preview h6 {
+  font-size: 0.67em;
+  font-weight: bold;
+  margin: 2.33em 0;
+}
+
+/* NEW: Add these styles for lists */
+#html-preview ul {
+  list-style-type: disc;
+  padding-left: 2.5rem; /* 40px */
+  margin: 1em 0;
+}
+#html-preview ol {
+  list-style-type: decimal;
+  padding-left: 2.5rem; /* 40px */
+  margin: 1em 0;
+}
+
+/* HTML Playground Preview Styles */
+#html-preview h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0.67em 0;
+}
+#html-preview h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 0.83em 0;
+}
+#html-preview h3 {
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 1em 0;
+}
+#html-preview h4 {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 1.33em 0;
+}
+#html-preview h5 {
+  font-size: 0.83em;
+  font-weight: bold;
+  margin: 1.67em 0;
+}
+#html-preview h6 {
+  font-size: 0.67em;
+  font-weight: bold;
+  margin: 2.33em 0;
+}
+#html-preview p {
+  margin: 1em 0;
+}
+#html-preview a {
+  color: #2563eb; /* blue-600 */
+  text-decoration: underline;
+}
+#html-preview hr {
+  border-top: 1px solid #9ca3af; /* gray-400 */
+  margin: 1em 0;
+}
+#html-preview ul {
+  list-style-type: disc;
+  padding-left: 2.5rem; /* 40px */
+  margin: 1em 0;
+}
+#html-preview ol {
+  list-style-type: decimal;
+  padding-left: 2.5rem; /* 40px */
+  margin: 1em 0;
 }
