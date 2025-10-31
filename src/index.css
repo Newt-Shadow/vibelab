@@ -46,10 +46,11 @@ h6 {
 
 /* Styles for the sidebar nav */
 #main-nav {
-  width: 280px;
+  width: 100%; /* Mobile default: full width */
   background-color: #ffffff;
   border-right: 1px solid #e5e7eb;
   font-family: 'Poppins', sans-serif;
+  border-bottom: 2px solid #e5e7eb; /* Add a separator for mobile */
 }
 
 #main-nav .nav-category {
@@ -86,7 +87,17 @@ h6 {
 
 /* Main content area adjustment */
 #main-content {
-  margin-left: 280px;
+  margin-left: 0; /* Mobile default: no margin */
+}
+
+/* Desktop-only styles */
+@media (min-width: 768px) {
+  #main-nav {
+    width: 280px;
+  }
+  #main-content {
+    margin-left: 280px; /* Add margin back for desktop */
+  }
 }
 
 /* Header */

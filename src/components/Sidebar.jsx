@@ -2,10 +2,10 @@ import React from 'react';
 
 function Sidebar({ navItems, activeSection, setActiveSection }) {
   return (
-    <nav
-      id="main-nav"
-      className="fixed top-[88px] left-0 h-[calc(100vh-88px)] overflow-y-auto"
-    >
+   <nav
+  id="main-nav"
+  className="relative md:fixed md:top-[88px] md:left-0 md:h-[calc(100vh-88px)] overflow-y-auto"
+>
       <div className="pb-8">
         {navItems.map((category) => (
           <React.Fragment key={category.category}>
