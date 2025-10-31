@@ -33,7 +33,7 @@ function Header({
         
         {/* --- 2. MODIFY TITLE CLASSES --- */}
         <h1 className="text-xl sm:text-3xl font-bold text-white text-center flex-grow md:flex-grow-0">
-          HTML, CSS & JS Playground
+          Arch Labs
         </h1>
         
         {/* --- 3. HIDE TOGGLE ON MOBILE --- */}
