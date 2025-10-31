@@ -61,9 +61,9 @@ const htmlExamples = {
   </thead>
   <tbody>
     <tr>
-      <td class="border border-slate-300 p-2">Anmol</td>
+      <td class="border border-slate-300 p-2">arch</td>
       <td class="border border-slate-300 p-2">Student</td>
-      <td class="border border-slate-300 p-2">anmol@nits.ac.in</td>
+      <td class="border border-slate-300 p-2">arch@nits.ac.in</td>
     </tr>
     <tr>
       <td class="border border-slate-300 p-2">Swarup</td>
@@ -82,7 +82,7 @@ const htmlExamples = {
   </thead>
   <tbody>
     <tr>
-      <td>Anmol</td>
+      <td>arch</td>
       ...
     </tr>
     <tr>

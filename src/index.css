@@ -393,10 +393,11 @@ h6 {
   background: #1e293b;
   color: white;
   font-family: 'Roboto Mono', monospace;
-  height: 150px;
+  height: 570px;
   overflow-y: scroll;
   border-radius: 8px;
   padding: 10px;
+ 
 }
 #js-console .log-error {
   color: #f87171; /* red-400 */
